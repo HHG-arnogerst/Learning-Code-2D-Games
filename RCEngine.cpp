@@ -1,0 +1,125 @@
+//
+// Created by lhqam on 12/12/2026.
+//
+#include "RCEngine.h"
+
+
+Game::Game() { printf("Djt con me may\n"); }
+
+Game::~Game() { printf("Cai Lon Ma MAy\n"); }
+
+void Game::init(const char *title, int width, int height, int posX, int posY, bool fullscreen) {
+    int flag = 0;
+    if (fullscreen) flag = SDL_WINDOW_FULLSCREEN;
+
+    ///
+    ///
+    ///
+    ///
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        std::cerr << "SDL_Init: " << SDL_GetError() << "\n";
+        isRunning = false;
+        return;
+    }
+
+    // Khởi tạo SDL_image cho PNG
+    if (!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG)) {
+        std::cerr << "IMG_Init: " << IMG_GetError() << "\n";
+        isRunning = false;
+        return;
+    }
+    ///
+    ///
+    ///
+    ///
+
+
+    if (SDL_Init(SDL_INIT_EVERYTHING) == 0) {
+        Game::window = SDL_CreateWindow(title, posX, posY, width, height, flag);
+        if (!Game::window) throw SDL_GetError();
+        Game::renderer = SDL_CreateRenderer(Game::window, -1, 0);
+        if (!Game::renderer) throw SDL_GetError();
+
+        if (Game::renderer && Game::window) {
+            printf("Initialized Window\n");
+            printf("Initialized Renderer Successfully\n");
+            SDL_SetRenderDrawColor(Game::renderer, 255, 255, 255, 255);
+        }
+        Game::isRunning = true;
+
+
+        //// Test load image
+        ///
+        testTex = assets.loadTexture(renderer,"D:/Project/Learning_Building_Games/assets/test/Test.png");
+        if (testTex == INVALID_TEXTURE) {
+            throw IMG_GetError();
+            isRunning = false;
+        };
+        ///
+        ///
+    } else {
+        Game::isRunning = false;
+        throw SDL_GetError();
+    }
+
+
+
+
+}
+
+void Game::update() {
+}
+
+void Game::handleEvents() {
+    SDL_Event event;
+    while (SDL_PollEvent(&event)) {
+        switch (event.type) {
+            case SDL_QUIT:
+                Game::isRunning = false;
+                break;
+            default:
+                //throw SDL_GetError();
+                break;
+        }
+    }
+}
+
+
+void Game::render() {
+    SDL_RenderClear(Game::renderer);
+    /// Can add stuff to render
+    ///
+    ///
+    //// Test load image
+    ///
+    SDL_Texture* _test = assets.getTexture(testTex);
+    if (_test) {
+        SDL_Rect dst = {100,100,128,128};
+        SDL_RenderCopy(Game::renderer, _test, nullptr, &dst);
+    }
+    ///
+    ///
+    ///
+    ///
+
+    SDL_RenderPresent(Game::renderer);
+}
+
+void Game::clean() {
+    assets.cleanAssets();
+    SDL_DestroyWindow(Game::window);
+    SDL_DestroyRenderer(Game::renderer);
+    IMG_Quit();
+    SDL_Quit();
+    printf("Djt con may clean\n");
+}
+
+bool Game::running() {
+    return Game::isRunning;
+}
+
+Game *safe_create() {
+    Game *game = nullptr;
+    return game;
+}
+
