@@ -94,7 +94,7 @@ void Game::render() {
     ///
     SDL_Texture* _test = assets.getTexture(testTex);
     if (_test) {
-        SDL_Rect dst = {100,100,128,128};
+        SDL_Rect dst = {200,200,128*3,128*3};
         SDL_RenderCopy(Game::renderer, _test, nullptr, &dst);
     }
     ///
