@@ -1,0 +1,11 @@
+# Text and CMAKELIST
+*.txt
+
+# Assets folde
+assets/
+
+#CmakeDebug
+cmake-build-debug/
+
+# Idea
+.idea/
