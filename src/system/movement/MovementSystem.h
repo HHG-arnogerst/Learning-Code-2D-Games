@@ -4,11 +4,13 @@
 
 #ifndef MOVEMENTSYSTEM_H
 #define MOVEMENTSYSTEM_H
-
+#include "../../ecs/components/Components.h"
+#include "../../ecs/world/World.h"
 
 
 class MovementSystem {
-
+public:
+     static void movementSystem(World& w, float dt) ;
 };
 
 

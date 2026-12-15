@@ -1,8 +1,8 @@
 //
 // Created by lhqam on 12/12/2026.
 //
-#include "RCEngine.h"
 
+#include "../RCEngine.h"
 
 Game::Game() { printf("Djt con me may\n"); }
 
@@ -14,6 +14,7 @@ void Game::init(const char *title, int width, int height, int posX, int posY, bo
 
     ///
     ///
+
     ///
     ///
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
@@ -55,8 +56,20 @@ void Game::init(const char *title, int width, int height, int posX, int posY, bo
             throw IMG_GetError();
             isRunning = false;
         };
+        Entity e = world.createEntity();
+        world.transforms[e] = { 200, 200, 0, 3, 3 };
+        world.velocities[e] = { 50, 50 }; // x, y, rotation, scaleX, scaleY
+        world.sprites[e].texID = testTex;
+        world.sprites[e].w = 128;
+        world.sprites[e].h = 128;
+        world.timers[e] = Timer(1.0f);
+        world.mask[e] = C_TRANSFORM | C_SPRITE | C_VELOCITY | C_TIMER;
         ///
         ///
+        ///
+        clockEntity = world.createEntity();
+        world.timers[clockEntity].setTargetDuration(1.0f);
+        world.mask[clockEntity] = C_TIMER;
     } else {
         Game::isRunning = false;
         throw SDL_GetError();
@@ -65,9 +78,21 @@ void Game::init(const char *title, int width, int height, int posX, int posY, bo
 
 
 
+
 }
 
-void Game::update() {
+void Game::update(const Timer &timer) {
+    printf("%f\n", timer.getDT());
+    /// movement System
+    TimerSystem::update(world,timer);
+    /// ///
+    MovementSystem::movementSystem(world,timer.getDT());
+    CollisionSystem::collisionSystem(world);
+    ///
+    //Test
+    incrementCounter();
+
+    //End testing
 }
 
 void Game::handleEvents() {
@@ -92,11 +117,7 @@ void Game::render() {
     ///
     //// Test load image
     ///
-    SDL_Texture* _test = assets.getTexture(testTex);
-    if (_test) {
-        SDL_Rect dst = {200,200,128*3,128*3};
-        SDL_RenderCopy(Game::renderer, _test, nullptr, &dst);
-    }
+    RenderSystem::renderSystem(world,assets,renderer);
     ///
     ///
     ///
@@ -107,8 +128,8 @@ void Game::render() {
 
 void Game::clean() {
     assets.cleanAssets();
-    SDL_DestroyWindow(Game::window);
     SDL_DestroyRenderer(Game::renderer);
+    SDL_DestroyWindow(Game::window);
     IMG_Quit();
     SDL_Quit();
     printf("Djt con may clean\n");
@@ -120,6 +141,10 @@ bool Game::running() {
 
 Game *safe_create() {
     Game *game = nullptr;
+    game = new Game();
     return game;
 }
+
+
+
 

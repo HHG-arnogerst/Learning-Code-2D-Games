@@ -5,11 +5,15 @@
 #ifndef RCENGINE_H
 #define RCENGINE_H
 
-#pragma once
-#include "config.h"
-#include "AssetManager.h"
-#include "World.h"
-
+#include "../../../config.h"
+#include "../../assets/AssetManager.h"
+#include "../../ecs/world/World.h"
+#include "../FrameController/FrameController.h"
+#include "../../system/timer/TimerSystem.h"
+#include "../../system/movement/MovementSystem.h"
+#include "../../system/collision/CollisionSystem.h"
+#include "../../system/render/RenderSystem.h"
+#include "../../system/timer/TimerSystem.h"
 
 
 class Game {
@@ -26,17 +30,25 @@ public:
         int posX,
         int posY,
         bool fullscreen
+
+
+
     );
 
     void handleEvents();
 
-    void update();
+    void update(const Timer& timer);
 
     void render();
 
     void clean();
 
     bool running();
+
+    auto setCounter(Uint32 value) -> void { cnt = value; };
+    auto getCounter() const -> Uint32 { return cnt; };
+    auto incrementCounter() -> void { cnt += 1; };
+
 
     ///
 
@@ -45,16 +57,28 @@ private:
     SDL_Window *window;
     SDL_Renderer *renderer;
 
+
+
     ///AssetManager
     World world;
     AssetManager assets;
     Uint64 lastTick;
     ///
 
+    ///
+
 
     ///Test
     TextureID testTex = INVALID_TEXTURE;
+
+    // count
+    Uint32 cnt;
     ///
+
+
+
+    ///
+    Entity clockEntity = 0;
 };
 
 Game *safe_create();

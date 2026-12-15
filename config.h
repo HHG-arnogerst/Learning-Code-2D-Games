@@ -24,4 +24,6 @@ using std::unordered_map;
 using std::string;
 using TexturePathFile = string;
 constexpr TextureID INVALID_TEXTURE = UINT32_MAX;
+
+#define MAX_DELTA_TIME 0.05
 #endif //CONFIG_H
