@@ -14,6 +14,7 @@
 #include "../../system/collision/CollisionSystem.h"
 #include "../../system/render/RenderSystem.h"
 #include "../../system/timer/TimerSystem.h"
+#include "../../behaviors/movement/DefaultMovementBehavior.h"
 
 
 class Game {
@@ -51,6 +52,9 @@ public:
 
 
     ///
+    ///
+    ///    // game Movement
+    DefaultMovementBehavior movementBehavior;
 
 private:
     bool isRunning;
@@ -79,6 +83,8 @@ private:
 
     ///
     Entity clockEntity = 0;
+
+
 };
 
 Game *safe_create();

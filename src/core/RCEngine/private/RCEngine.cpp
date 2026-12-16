@@ -86,7 +86,9 @@ void Game::update(const Timer &timer) {
     /// movement System
     TimerSystem::update(world,timer);
     /// ///
-    MovementSystem::movementSystem(world,timer.getDT());
+    MovementSystem movementSystem(&movementBehavior);
+    movementSystem.updateMovement(world,timer);
+
     CollisionSystem::collisionSystem(world);
     ///
     //Test

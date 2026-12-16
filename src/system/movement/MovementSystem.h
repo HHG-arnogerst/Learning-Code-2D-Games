@@ -6,11 +6,14 @@
 #define MOVEMENTSYSTEM_H
 #include "../../ecs/components/Components.h"
 #include "../../ecs/world/World.h"
-
+#include "../../behaviors/movement/IMovementBehavior.h"
 
 class MovementSystem {
+private:
+     IMovementBehavior* behavior;
 public:
-     static void movementSystem(World& w, float dt) ;
+     explicit MovementSystem(IMovementBehavior* behavior) ;
+     void updateMovement(World &world,const  Timer &timer);
 };
 
 
