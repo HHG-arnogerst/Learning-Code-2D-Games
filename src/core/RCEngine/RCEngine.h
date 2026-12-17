@@ -15,7 +15,7 @@
 #include "../../system/render/RenderSystem.h"
 #include "../../system/timer/TimerSystem.h"
 #include "../../behaviors/movement/DefaultMovementBehavior.h"
-
+#include "../../behaviors/playerinput/DefaultPlayerInputBehavior.h"
 
 class Game {
 public:
@@ -55,6 +55,8 @@ public:
     ///
     ///    // game Movement
     DefaultMovementBehavior movementBehavior;
+
+    DefaultPlayerInputBehavior playerInputBehavior;
 
 private:
     bool isRunning;

@@ -11,6 +11,7 @@
 #include "./timer/Timer.h"
 #include "./transform/Transform.h"
 #include "./velocity/Velocity.h"
+#include "./playerinput/PlayerInput.h"
 
 enum Comp : uint32_t {
     C_TRANSFORM = 1u << 0,
@@ -18,6 +19,7 @@ enum Comp : uint32_t {
     C_SPRITE    = 1u << 2,
     C_COLLIDER  = 1u << 3,
     C_TIMER     = 1u << 4,
+    C_PLAYER_INPUT = 1u << 5,
 };
 
 

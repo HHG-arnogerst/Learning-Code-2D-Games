@@ -4,6 +4,8 @@
 
 #include "../RCEngine.h"
 
+#include "../../../system/playerinput/PlayerInputSystem.h"
+
 Game::Game() { printf("Djt con me may\n"); }
 
 Game::~Game() { printf("Cai Lon Ma MAy\n"); }
@@ -51,7 +53,7 @@ void Game::init(const char *title, int width, int height, int posX, int posY, bo
 
         //// Test load image
         ///
-        testTex = assets.loadTexture(renderer,"D:/Project/Learning_Building_Games/assets/test/Test.png");
+        testTex = assets.loadTexture(renderer,"D:/Project/Learning_Building_Games/assets/test/troc.png");
         if (testTex == INVALID_TEXTURE) {
             throw IMG_GetError();
             isRunning = false;
@@ -63,13 +65,17 @@ void Game::init(const char *title, int width, int height, int posX, int posY, bo
         world.sprites[e].w = 128;
         world.sprites[e].h = 128;
         world.timers[e] = Timer(1.0f);
-        world.mask[e] = C_TRANSFORM | C_SPRITE | C_VELOCITY | C_TIMER;
+        world.mask[e] = C_TRANSFORM | C_SPRITE | C_VELOCITY | C_TIMER | C_PLAYER_INPUT;
         ///
         ///
         ///
         clockEntity = world.createEntity();
         world.timers[clockEntity].setTargetDuration(1.0f);
         world.mask[clockEntity] = C_TIMER;
+        //// player Input
+
+        world.playerInputs[e].speed = 200.0f;
+
     } else {
         Game::isRunning = false;
         throw SDL_GetError();
@@ -83,10 +89,16 @@ void Game::init(const char *title, int width, int height, int posX, int posY, bo
 
 void Game::update(const Timer &timer) {
     printf("%f\n", timer.getDT());
-    /// movement System
+    /// Time system
     TimerSystem::update(world,timer);
-    /// ///
+    /// Player input System
+    ///
+    PlayerInputSystem playerInputSystem(&playerInputBehavior);
+    playerInputSystem.inputToAction(world,timer);
+    ///
+    /// movement System
     MovementSystem movementSystem(&movementBehavior);
+
     movementSystem.updateMovement(world,timer);
 
     CollisionSystem::collisionSystem(world);

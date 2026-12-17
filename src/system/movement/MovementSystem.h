@@ -14,6 +14,11 @@ private:
 public:
      explicit MovementSystem(IMovementBehavior* behavior) ;
      void updateMovement(World &world,const  Timer &timer);
+
+     void UM_goLeft(World &world, const Timer &timer);
+     void UM_goRight(World &world, const Timer &timer);
+     void UM_goUp(World &world, const Timer &timer);
+     void UM_goDown(World &world, const Timer &timer);
 };
 
 

@@ -9,6 +9,7 @@
 #include "../components/Components.h"
 #include "../../../config.h"
 
+
 ///World lưu theo SoA
 struct World {
     vector<Transform> transforms;
@@ -16,6 +17,7 @@ struct World {
     vector<Sprite> sprites;
     vector<Collider> colliders;
     vector<Timer> timers;
+    vector<PlayerInput> playerInputs;
     ///
     ///mask là một mảng số nguyên, mỗi entity có một số. Số đó cho biết entity ấy đang có những component nào.
     ///// bitmask: entity có component nào

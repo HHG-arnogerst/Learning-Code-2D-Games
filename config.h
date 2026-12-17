@@ -24,6 +24,9 @@ using std::unordered_map;
 using std::string;
 using TexturePathFile = string;
 constexpr TextureID INVALID_TEXTURE = UINT32_MAX;
+constexpr SDL_Texture* INVALID_POINTER_TEXTURE = nullptr;
+constexpr int CLOCKS_WIDTH = 200;
+constexpr int CLOCKS_HEIGHT = 100;
+constexpr float MAX_DELTA_TIME = 0.05f;
 
-#define MAX_DELTA_TIME 0.05
 #endif //CONFIG_H

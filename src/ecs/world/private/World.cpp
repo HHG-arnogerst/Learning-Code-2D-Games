@@ -10,6 +10,7 @@ Entity World::createEntity() {
     sprites.emplace_back();
     colliders.emplace_back();
     timers.emplace_back();
+    playerInputs.emplace_back();
     mask.push_back(0);
     return (Entity)(mask.size() - 1);
 }
